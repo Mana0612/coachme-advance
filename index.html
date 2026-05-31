@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>CoachMe! アドバンスコース</title>
+  <style>
+    :root {
+      --primary: #38b1cf;
+      --primary-light: #d8ffff;
+      --primary-dark: #2a859b;
+      --accent: #87e7ff;
+      --text: #333333;
+      --text-light: #666666;
+      --bg: #fdfdfd;
+      --white: #FFFFFF;
+      --border: #e0eef2;
+      --btn: #32373c;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      line-height: 1.8;
+      font-size: 16px;
+    }
+
+    .container { max-width: 800px; margin: 0 auto; padding: 0 20px; }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary-light) 0%, var(--accent) 100%);
+      padding: 60px 20px;
+      text-align: center;
+      border-bottom: 3px solid var(--primary);
+    }
+
+    .hero-label {
+      display: inline-block;
+      background: var(--primary);
+      color: var(--white);
+      font-size: 13px;
+      padding: 4px 16px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+      letter-spacing: 0.05em;
+    }
+
+    .hero h1 {
+      font-size: 28px;
+      line-height: 1.5;
+      color: var(--primary-dark);
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
+
+    .hero-sub { font-size: 15px; color: var(--text-light); }
+
+    section { padding: 50px 0; }
+
+    .section-title {
+      font-size: 22px;
+      color: var(--primary-dark);
+      text-align: center;
+      margin-bottom: 32px;
+      position: relative;
+      padding-bottom: 12px;
+    }
+
+    .section-title::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 3px;
+      background: var(--accent);
+    }
+
+    .goal-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 24px;
+      font-size: 15px;
+      line-height: 2;
+      text-align: center;
+      color: var(--text);
+    }
+
+    .program-block {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .program-block h3 {
+      font-size: 16px;
+      color: var(--primary-dark);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary-light);
+    }
+
+    .program-block ul { list-style: none; padding: 0; }
+
+    .program-block ul li {
+      padding: 6px 0 6px 20px;
+      position: relative;
+      font-size: 14px;
+    }
+
+    .program-block ul li::before {
+      content: "\25CF";
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-size: 10px;
+      top: 10px;
+    }
+
+    .detail-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
+
+    .detail-table th, .detail-table td {
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .detail-table th {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 600;
+      width: 30%;
+      white-space: nowrap;
+    }
+
+    .detail-table td { background: var(--white); }
+
+    .coach-card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 28px 24px;
+      border: 1px solid var(--border);
+    }
+
+    .coach-card h3 { font-size: 17px; color: var(--primary-dark); margin-bottom: 4px; }
+    .coach-card .role { font-size: 13px; color: var(--primary-dark); font-weight: 600; margin-bottom: 12px; }
+    .coach-card table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .coach-card th, .coach-card td { padding: 8px 12px; border: 1px solid var(--border); text-align: left; vertical-align: top; }
+    .coach-card th { background: var(--primary-light); color: var(--primary-dark); width: 32%; white-space: nowrap; }
+
+    .price-section {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 32px 24px;
+      text-align: center;
+      border: 2px solid var(--primary);
+    }
+
+    .price-label { font-size: 14px; color: var(--text-light); margin-bottom: 8px; }
+    .price-value { font-size: 36px; font-weight: 700; color: var(--primary-dark); }
+    .price-value small { font-size: 16px; font-weight: 400; }
+    .price-tax { font-size: 13px; color: var(--text-light); margin-top: 4px; }
+
+    .payment-info { margin-top: 24px; text-align: left; }
+    .payment-info h4 { font-size: 15px; color: var(--primary-dark); margin-bottom: 12px; }
+    .payment-methods { list-style: none; padding: 0; }
+
+    .payment-methods li {
+      padding: 8px 0 8px 20px;
+      position: relative;
+      font-size: 14px;
+    }
+
+    .payment-methods li::before {
+      content: "\25A0";
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-size: 10px;
+      top: 12px;
+    }
+
+    .cancel-info {
+      margin-top: 20px;
+      padding: 16px;
+      background: rgba(70, 221, 255, 0.05);
+      border-radius: 8px;
+      border: 1px solid rgba(56, 177, 207, 0.2);
+      font-size: 14px;
+    }
+
+    .cancel-info h4 { font-size: 14px; color: var(--primary-dark); margin-bottom: 8px; }
+
+    .cta-section { text-align: center; padding: 40px 0; }
+    .cta-note { font-size: 13px; color: var(--text-light); margin-bottom: 16px; }
+    .cta-note a { color: var(--primary); text-decoration: underline; }
+
+    .cta-button {
+      display: inline-block;
+      background: var(--btn);
+      color: var(--white);
+      font-size: 1.125em;
+      font-weight: 700;
+      padding: calc(.667em + 2px) calc(1.333em + 2px);
+      min-width: 280px;
+      border-radius: 9999px;
+      text-decoration: none;
+      transition: background 0.3s, opacity 0.3s;
+      letter-spacing: 0.05em;
+    }
+
+    .cta-button:hover { opacity: 0.85; }
+
+    footer {
+      background: var(--text);
+      color: var(--white);
+      padding: 32px 20px;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    footer .footer-links { margin-bottom: 16px; }
+
+    footer .footer-links a {
+      color: #CCCCCC;
+      text-decoration: none;
+      margin: 0 12px;
+      font-size: 13px;
+    }
+
+    footer .footer-links a:hover { color: var(--white); text-decoration: underline; }
+    footer .copyright { font-size: 12px; color: #999999; }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 22px; }
+      .price-value { font-size: 28px; }
+      .cta-button { font-size: 16px; padding: 16px 36px; }
+      .detail-table th { width: 35%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- サービス名 -->
+  <header class="hero">
+    <div class="container">
+      <span class="hero-label">12ヶ月オンラインコーチングプログラム</span>
+      <h1>CoachMe! アドバンスコース</h1>
+      <p class="hero-sub">あり方・人間力の向上を目的とした、コーチングプログラム</p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ゴール（確定情報より） -->
+    <section>
+      <h2 class="section-title">本コースのゴール</h2>
+      <div class="goal-box">
+        あり方・人間力の向上、視座を上げ、<br>自分以外の幸せが見える状態。
+      </div>
+    </section>
+
+    <!-- 受講内容（確定情報より） -->
+    <section>
+      <h2 class="section-title">受講内容</h2>
+
+      <div class="program-block">
+        <h3>パーソナルコーチング</h3>
+        <ul>
+          <li>Zoom・60分 × 全24回（月2回）</li>
+        </ul>
+      </div>
+
+      <div class="program-block">
+        <h3>グループオンラインセッション</h3>
+        <ul>
+          <li>Zoom × 全24回（月2回）</li>
+        </ul>
+      </div>
+
+      <div class="program-block">
+        <h3>学習クラス</h3>
+        <ul>
+          <li>全30クラス（基礎10・応用10・上級10）</li>
+        </ul>
+      </div>
+
+      <div class="program-block">
+        <h3>コーチング実習</h3>
+        <ul>
+          <li>40時間</li>
+        </ul>
+      </div>
+
+      <div class="program-block">
+        <h3>修了後フォローセッション</h3>
+        <ul>
+          <li>全2回（修了3ヶ月後・6ヶ月後）</li>
+        </ul>
+      </div>
+
+      <div class="program-block">
+        <h3>卒業後コミュニティ継続権</h3>
+        <ul>
+          <li>OB・OG交流</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 提供内容（審査で特に見られる） -->
+    <section>
+      <h2 class="section-title">提供内容</h2>
+      <table class="detail-table">
+        <tr>
+          <th>商品名</th>
+          <td>CoachMe! アドバンスコース</td>
+        </tr>
+        <tr>
+          <th>種類</th>
+          <td>コーチングプログラム</td>
+        </tr>
+        <tr>
+          <th>提供方法</th>
+          <td>オンライン（Zoom・会員サイト）</td>
+        </tr>
+        <tr>
+          <th>提供期間（役務期間）</th>
+          <td>契約日から12ヶ月間</td>
+        </tr>
+        <tr>
+          <th>受講内容</th>
+          <td>
+            ・パーソナルコーチング（Zoom・60分）× 全24回（月2回）<br>
+            ・グループオンラインセッション（Zoom）× 全24回（月2回）<br>
+            ・学習クラス 全30クラス（基礎10・応用10・上級10）<br>
+            ・コーチング実習 40時間<br>
+            ・修了後フォローセッション 全2回（修了3ヶ月後・6ヶ月後）<br>
+            ・卒業後コミュニティ継続権（OB・OG交流）
+          </td>
+        </tr>
+        <tr>
+          <th>使用ツール</th>
+          <td>Zoom / 会員サイト</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- 運営者（事業者情報） -->
+    <section>
+      <h2 class="section-title">運営者</h2>
+      <div class="coach-card">
+        <table>
+          <tr><th>販売事業者名</th><td>株式会社Coach Me</td></tr>
+          <tr><th>代表者</th><td>代表取締役 松本 恵里子</td></tr>
+          <tr><th>所在地</th><td>東京都新宿区新宿1-36-2-3F</td></tr>
+          <tr><th>電話番号</th><td>080-1045-0767</td></tr>
+          <tr><th>メールアドレス</th><td>info@coachme.co.jp</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- 販売価格（税込） -->
+    <section>
+      <h2 class="section-title">料金・お申込み</h2>
+
+      <div class="price-section">
+        <p class="price-label">CoachMe! アドバンスコース（12ヶ月）</p>
+        <p class="price-value">1,188,000<small>円</small></p>
+        <p class="price-tax">（税込）</p>
+
+        <!-- お支払い方法（確定情報：クレジットカード／銀行振込。分割払いも記載） -->
+        <div class="payment-info">
+          <h4>お支払い方法</h4>
+          <ul class="payment-methods">
+            <li>クレジットカード（一括払い／分割払い）</li>
+            <li>銀行振込</li>
+          </ul>
+          <p style="font-size:13px; color:var(--text-light); margin-top:10px;">本コースに月額費用・継続課金はありません（一括または分割でのお支払いです）。</p>
+        </div>
+
+        <div class="cancel-info">
+          <h4>キャンセル・返金について</h4>
+          <p>本コースのキャンセル・返金の取り扱いは、<a href="terms.html" target="_blank" rel="noopener noreferrer">利用規約</a>および<a href="tokushoho.html" target="_blank" rel="noopener noreferrer">特定商取引法に基づく表記</a>に記載のとおりです。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- お申し込みボタン -->
+    <section class="cta-section">
+      <p class="cta-note">ご購入の前に、<a href="terms.html" target="_blank" rel="noopener noreferrer">利用規約</a>をよくお読みください。</p>
+      <a href="#" class="cta-button">お申し込みはこちら</a>
+    </section>
+
+  </main>
+
+  <!-- フッターリンク（特商法 / プライバシーポリシー / 利用規約） -->
+  <footer>
+    <div class="footer-links">
+      <a href="tokushoho.html" target="_blank" rel="noopener noreferrer">特定商取引法に基づく表記</a>
+      <a href="privacy-policy.html" target="_blank" rel="noopener noreferrer">プライバシーポリシー</a>
+      <a href="terms.html" target="_blank" rel="noopener noreferrer">利用規約</a>
+    </div>
+    <p class="copyright">&copy; 2026 株式会社Coach Me. All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>
