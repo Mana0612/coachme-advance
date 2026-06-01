@@ -81,6 +81,9 @@
       background: var(--accent);
     }
 
+    .lead-text { text-align: center; font-size: 15px; color: var(--text-light); margin-bottom: 28px; }
+    .closing-text { text-align: center; font-size: 15px; color: var(--text); margin-top: 28px; }
+
     .goal-box {
       background: var(--white);
       border: 1px solid var(--border);
@@ -91,6 +94,60 @@
       text-align: center;
       color: var(--text);
     }
+
+    /* 特徴 */
+    .feature-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 16px;
+    }
+    .feature-item h3 {
+      font-size: 16px;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: baseline;
+    }
+    .feature-item h3 .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      background: var(--primary);
+      color: var(--white);
+      border-radius: 50%;
+      font-size: 13px;
+      margin-right: 10px;
+      flex-shrink: 0;
+    }
+    .feature-item ul { list-style: none; padding: 0; }
+    .feature-item ul li {
+      padding: 4px 0 4px 18px;
+      position: relative;
+      font-size: 14px;
+      color: var(--text-light);
+    }
+    .feature-item ul li::before {
+      content: "\30FB";
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+    }
+
+    /* こんな方におすすめ */
+    .recommend-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 18px 22px;
+      margin-bottom: 14px;
+    }
+    .recommend-item .rec-head { font-size: 15px; font-weight: 600; color: var(--primary-dark); margin-bottom: 6px; }
+    .recommend-item p { font-size: 14px; color: var(--text-light); margin: 0; }
 
     .program-block {
       background: var(--white);
@@ -103,10 +160,12 @@
     .program-block h3 {
       font-size: 16px;
       color: var(--primary-dark);
-      margin-bottom: 16px;
+      margin-bottom: 12px;
       padding-bottom: 8px;
       border-bottom: 2px solid var(--primary-light);
     }
+
+    .program-block p { font-size: 14px; color: var(--text-light); margin-bottom: 10px; }
 
     .program-block ul { list-style: none; padding: 0; }
 
@@ -152,9 +211,54 @@
 
     .coach-card h3 { font-size: 17px; color: var(--primary-dark); margin-bottom: 4px; }
     .coach-card .role { font-size: 13px; color: var(--primary-dark); font-weight: 600; margin-bottom: 12px; }
+    .coach-card ul { list-style: none; padding: 0; }
+    .coach-card ul li {
+      padding: 6px 0 6px 20px;
+      position: relative;
+      font-size: 14px;
+    }
+    .coach-card ul li::before {
+      content: "\25CF";
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-size: 10px;
+      top: 10px;
+    }
     .coach-card table { width: 100%; border-collapse: collapse; font-size: 14px; }
     .coach-card th, .coach-card td { padding: 8px 12px; border: 1px solid var(--border); text-align: left; vertical-align: top; }
     .coach-card th { background: var(--primary-light); color: var(--primary-dark); width: 32%; white-space: nowrap; }
+
+    /* 得られること */
+    .benefit-list { list-style: none; padding: 0; background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+    .benefit-list li {
+      padding: 10px 0 10px 30px;
+      position: relative;
+      font-size: 14px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .benefit-list li:last-child { border-bottom: none; }
+    .benefit-list li::before {
+      content: "\2713";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* FAQ */
+    .faq-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 22px;
+      margin-bottom: 12px;
+    }
+    .faq-item .q { font-size: 15px; font-weight: 600; color: var(--primary-dark); margin-bottom: 8px; }
+    .faq-item .q::before { content: "Q. "; }
+    .faq-item .a { font-size: 14px; color: var(--text-light); }
+    .faq-item .a::before { content: "A. "; color: var(--primary); font-weight: 700; }
 
     .price-section {
       background: var(--white);
@@ -249,7 +353,7 @@
 </head>
 <body>
 
-  <!-- サービス名 -->
+  <!-- ① サービス名 -->
   <header class="hero">
     <div class="container">
       <span class="hero-label">12ヶ月オンラインコーチングプログラム</span>
@@ -260,12 +364,158 @@
 
   <main class="container">
 
-    <!-- ゴール（確定情報より） -->
+    <!-- 本コースのゴール（確定情報より） -->
     <section>
       <h2 class="section-title">本コースのゴール</h2>
       <div class="goal-box">
         あり方・人間力の向上、視座を上げ、<br>自分以外の幸せが見える状態。
       </div>
+    </section>
+
+    <!-- ② 本講座の特徴 -->
+    <section>
+      <h2 class="section-title">本講座の特徴</h2>
+
+      <div class="feature-item">
+        <h3><span class="num">1</span>個別最適化されたサポート</h3>
+        <ul>
+          <li>専門のコーチとキャリアアドバイザーが二人三脚でサポート。</li>
+          <li>受講者それぞれの目標やライフスタイルに合わせて、セッション内容をカスタマイズ。</li>
+        </ul>
+      </div>
+
+      <div class="feature-item">
+        <h3><span class="num">2</span>多分野に基づく専門的なカリキュラム</h3>
+        <ul>
+          <li>脳科学、心理学、栄養学、行動科学など、多角的な知識を活用。</li>
+          <li>学術的な裏付けに基づいたアプローチで、持続的な成長を支援。</li>
+        </ul>
+      </div>
+
+      <div class="feature-item">
+        <h3><span class="num">3</span>行動力を高める実践的プログラム</h3>
+        <ul>
+          <li>目標設定や行動計画を具体的に設計し、行動に移す力を養成。</li>
+          <li>現状を打破し、理想に向けた変化を実現するためのスキルを提供。</li>
+        </ul>
+      </div>
+
+      <div class="feature-item">
+        <h3><span class="num">4</span>成長を促すコミュニティ</h3>
+        <ul>
+          <li>同じ志を持つ仲間とつながる安心な環境。</li>
+          <li>定期的なグループセッションや交流イベントで、相互学習とモチベーション維持が可能。</li>
+        </ul>
+      </div>
+
+      <div class="feature-item">
+        <h3><span class="num">5</span>ライフステージに合わせた柔軟な対応</h3>
+        <ul>
+          <li>独立、事業構築、キャリアチェンジなど、さまざまな状況に対応したプランを提供。</li>
+          <li>オンラインで、忙しいライフスタイルにも対応。</li>
+        </ul>
+      </div>
+
+      <div class="feature-item">
+        <h3><span class="num">6</span>成果を追求する明確なゴール設定</h3>
+        <ul>
+          <li>自己理解を深め、強みを発掘し、目標達成に向けた具体的な行動を促進。</li>
+          <li>成果を可視化する仕組みで、受講者自身の成長を実感。</li>
+        </ul>
+      </div>
+
+      <p class="closing-text">この講座は、現状を超え、自分らしく輝く未来を目指す方にとって最適なプログラムです。</p>
+    </section>
+
+    <!-- ③ こんな方におすすめ -->
+    <section>
+      <h2 class="section-title">こんな方におすすめです</h2>
+
+      <div class="recommend-item">
+        <div class="rec-head">キャリアや人生に迷いがある方</div>
+        <p>「現状に満足していない」「自分の可能性をもっと広げたい」と感じている方へ。自分の強みや未来の方向性を一緒に見つけていきます。</p>
+      </div>
+      <div class="recommend-item">
+        <div class="rec-head">新しい挑戦を求める方</div>
+        <p>変化のない日々に物足りなさを感じている方へ。自分の殻を破り、次のステージへ進むための具体的なサポートを提供します。</p>
+      </div>
+      <div class="recommend-item">
+        <div class="rec-head">独立や事業構築を目指している方</div>
+        <p>「自分らしい働き方を見つけたい」「新たな一歩を踏み出したい」という方にピッタリ。安心して挑戦できる環境が整っています。</p>
+      </div>
+      <div class="recommend-item">
+        <div class="rec-head">自己肯定感を高めたい方</div>
+        <p>自分にもっと自信を持ちたい方へ。自己価値を再発見し、毎日が楽しくなるようなサポートをご用意しています。</p>
+      </div>
+      <div class="recommend-item">
+        <div class="rec-head">スキルアップを目指す方</div>
+        <p>既にあるスキルをさらに磨き、仕事での存在感を高めたい方。専門性を引き出すための実践的な学びが待っています。</p>
+      </div>
+      <div class="recommend-item">
+        <div class="rec-head">安心して学べる仲間が欲しい方</div>
+        <p>同じ目標を持つ仲間と切磋琢磨し、互いを高め合いたい方へ。温かく、前向きなコミュニティで新しい出会いも。</p>
+      </div>
+    </section>
+
+    <!-- ④ 講座内容（学びの全体像） -->
+    <section>
+      <h2 class="section-title">講座内容</h2>
+
+      <div class="program-block">
+        <h3>自己理解と強みの発見</h3>
+        <p>あなたの本当の価値を知り、自分に合ったプランを描くための第一歩をサポートします。</p>
+        <ul>
+          <li>自己分析セッションで、自分の価値観や強みを明確に。</li>
+          <li>自分の得意なことを武器にするためのアプローチ。</li>
+        </ul>
+      </div>
+
+      <div class="program-block">
+        <h3>目標の設定と達成プラン</h3>
+        <p>理想の未来を具体的な行動プランに変えるためのセッションを提供します。</p>
+        <ul>
+          <li>ゴール設定セッションで未来をデザイン。</li>
+          <li>実現可能な行動計画でステップを明確化。</li>
+        </ul>
+      </div>
+
+      <div class="program-block">
+        <h3>コーチング技術の実践</h3>
+        <p>実践的なコーチングで自分の成長を体感。</p>
+        <ul>
+          <li>パーソナルコーチング：1対1で深い気づきを引き出します。</li>
+          <li>グループコーチング：仲間と一緒に成長し合えるセッション。</li>
+        </ul>
+      </div>
+
+      <div class="program-block">
+        <h3>土台を広げるための学び</h3>
+        <p>成長の土台を築くための理論とスキルを学びます。</p>
+        <ul>
+          <li>最新の理論を活用（脳科学・心理学など）。</li>
+          <li>自信を持てるコミュニケーションスキルを習得。</li>
+        </ul>
+      </div>
+
+      <div class="program-block">
+        <h3>実践とフィードバック</h3>
+        <p>リアルな課題を元にした実践型学びで、スキルを確実に自分のものにします。</p>
+        <ul>
+          <li>ワークショップやロールプレイングでリアルな練習。</li>
+          <li>受講仲間やコーチからのフィードバックで自分を磨く。</li>
+        </ul>
+      </div>
+
+      <div class="program-block">
+        <h3>継続的な成長をサポート</h3>
+        <p>学びを継続し、自己成長を止めない仕組みを提供。</p>
+        <ul>
+          <li>セルフコーチング技術を習得し、自分の成長をコントロール。</li>
+          <li>コミュニティで学びとつながりを維持。</li>
+        </ul>
+      </div>
+
+      <p class="closing-text">この講座では「気づき」から「行動」、そして「成果」へと導く体験を提供します。</p>
     </section>
 
     <!-- 受講内容（確定情報より） -->
@@ -315,7 +565,7 @@
       </div>
     </section>
 
-    <!-- 提供内容（審査で特に見られる） -->
+    <!-- ⑤ 提供内容（審査で特に見られる） -->
     <section>
       <h2 class="section-title">提供内容</h2>
       <table class="detail-table">
@@ -353,6 +603,20 @@
       </table>
     </section>
 
+    <!-- ⑥ 担当講師 -->
+    <section>
+      <h2 class="section-title">担当講師</h2>
+      <div class="coach-card">
+        <ul>
+          <li>18期目の会社経営</li>
+          <li>オンライン秘書事業</li>
+          <li>SNSマーケティング事業</li>
+          <li>自身運営のInstagram 2年で12.7万フォロワー</li>
+          <li>1,000人以上をコーチング</li>
+        </ul>
+      </div>
+    </section>
+
     <!-- 運営者（事業者情報） -->
     <section>
       <h2 class="section-title">運営者</h2>
@@ -367,7 +631,49 @@
       </div>
     </section>
 
-    <!-- 販売価格（税込） -->
+    <!-- ⑦ 得られること -->
+    <section>
+      <h2 class="section-title">得られること</h2>
+      <ul class="benefit-list">
+        <li>自分の才能や強み・価値観を明確にし、自分の可能性を広げることができます。</li>
+        <li>理想の方向性が定まり、それを達成するための戦略を立てて行動できるようになります。</li>
+        <li>自信を持てるコミュニケーションスキルが身につきます。</li>
+        <li>セルフコーチング技術を習得し、学び続けられる仕組みが手に入ります。</li>
+        <li>外的刺激や環境変化に負けない「ブレない自分」が確立されます。</li>
+      </ul>
+    </section>
+
+    <!-- ⑧ よくある質問 -->
+    <section>
+      <h2 class="section-title">よくある質問</h2>
+
+      <div class="faq-item">
+        <div class="q">受講にあたり、どのような準備が必要ですか？</div>
+        <div class="a">特別な準備は必要ありません。前進する勇気を持ってコーチングに臨んでください。方向性を決め、チャレンジをしていく大事な期間になります。</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="q">自分の状態に合わせてカスタマイズできますか？</div>
+        <div class="a">独立や転職、社内でのキャリア形成など、ご自身の理想の状態に合わせて、専門のコーチがセッションのカスタマイズを行います。</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="q">講座ではどのようなことが学べますか？</div>
+        <div class="a">一般的なコーチング技術にとどまらず、脳科学・行動科学・ポジティブ心理学・ストレス理論・認知行動療法・アドラー心理学など、多くの分野を学んだうえでセルフコーチング、クライアントコーチングなどが学べます。</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="q">受講で期待できる成果は何ですか？</div>
+        <div class="a">自分の才能や強み・価値観を明確にすることができます。これらはどんな環境に身を置いても、あなたを助けてくれる大切なものです。自分らしい方向性がわかり、自分の可能性を広げることができます。</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="q">初心者でも受講できますか？</div>
+        <div class="a">はい。基礎クラスから順に学べる構成になっており、コーチングがはじめての方でも段階的に取り組んでいただけます。専門のコーチが個別にサポートします。</div>
+      </div>
+    </section>
+
+    <!-- ⑨⑩ 販売価格・お支払い方法 -->
     <section>
       <h2 class="section-title">料金・お申込み</h2>
 
@@ -376,7 +682,6 @@
         <p class="price-value">1,188,000<small>円</small></p>
         <p class="price-tax">（税込）</p>
 
-        <!-- お支払い方法（確定情報：クレジットカード／銀行振込。分割払いも記載） -->
         <div class="payment-info">
           <h4>お支払い方法</h4>
           <ul class="payment-methods">
@@ -393,7 +698,7 @@
       </div>
     </section>
 
-    <!-- お申し込みボタン -->
+    <!-- ⑪ お申し込みボタン -->
     <section class="cta-section">
       <p class="cta-note">ご購入の前に、<a href="terms.html" target="_blank" rel="noopener noreferrer">利用規約</a>をよくお読みください。</p>
       <a href="#" class="cta-button">お申し込みはこちら</a>
@@ -401,7 +706,7 @@
 
   </main>
 
-  <!-- フッターリンク（特商法 / プライバシーポリシー / 利用規約） -->
+  <!-- ⑫ フッターリンク（特商法 / プライバシーポリシー / 利用規約） -->
   <footer>
     <div class="footer-links">
       <a href="tokushoho.html" target="_blank" rel="noopener noreferrer">特定商取引法に基づく表記</a>
